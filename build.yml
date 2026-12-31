@@ -1,0 +1,34 @@
+name: Compilar mod
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Android64, Android32]
+    steps:
+      - uses: actions/checkout@v4
+      # Bindings de antes de la actualizacion 2.209
+      - id: b
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/geode-sdk/bindings /tmp/b
+          echo "sha=$(git -C /tmp/b rev-list -n1 --before=2026-09-30 HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: v5.8.2
+          bindings-ref: ${{ steps.b.outputs.sha }}
+          target: ${{ matrix.target }}
+          combine: true
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: ${{ steps.c.outputs.build-output }}

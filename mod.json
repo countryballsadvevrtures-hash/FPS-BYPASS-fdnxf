@@ -1,0 +1,13 @@
+{
+    "geode": "5.8.2",
+    "gd": { "android": "2.2081" },
+    "version": "v1.0.0",
+    "id": "tunombre.fps-bypass",
+    "name": "FPS Bypass Movil",
+    "developer": "TuNombre",
+    "description": "FPS bypass para Android",
+    "settings": {
+        "enabled": { "type": "bool", "name": "Activar bypass", "default": true },
+        "fps": { "type": "int", "name": "FPS", "default": 240, "min": 60, "max": 1000 }
+    }
+}
